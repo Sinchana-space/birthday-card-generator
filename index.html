@@ -6,13 +6,13 @@
 <title>Card Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="fontlink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&family=Dancing+Script:wght@700&family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Kalam:wght@400;700&family=Lora:ital,wght@0,500;1,500&family=Pacifico&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shrikhand&family=Yatra+One&display=swap">
+<link id="fontlink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&family=Dancing+Script:wght@700&family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Kalam:wght@400;700&family=Lora:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600;700;800&family=Pacifico&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shrikhand&family=Yatra+One&display=swap">
 <style>
 /* VOICE occasion: warm, playful and polished, like a well-made creative app
    IDEA a stationery studio: steps on the left, a sheet of controls, and the card on a lit desk
    PICTURE the live card on a soft colour-mesh desk, cover and inside, redrawn as you type
    COLOUR warm linen ground, near-black ink, hot rose accent, lilac and peach light on the desk
-   TYPE Instrument Serif for titles + Plus Jakarta Sans for the interface; card fonts are the user's choice
+   TYPE Cormorant Garamond for titles + Manrope for the interface; card fonts are the user's choice
    LAYOUT laptop: step rail | step sheet | sticky desk; phone: desk, step tabs, sheet */
 :root{color-scheme:light dark;--bg:light-dark(#f3eee8,#111014);--ink:light-dark(#1d1720,#f3edf2);--pan:light-dark(#ffffff,#1b191f);--fld:light-dark(#f6f2ee,#141217);--line:light-dark(#e8e0d7,#2e2a31);--mut:light-dark(#6e6370,#a99fab);--acc:light-dark(#f2295f,#ff5c88);--onacc:#fff;--soft:light-dark(#ffe9ef,#2b1b23);--p1:light-dark(#ffc9d9,#4a1f33);--p2:light-dark(#dcd0ff,#2b2350);--p3:light-dark(#ffe0c2,#3d2a1c);--desk:light-dark(#fbf6f1,#18151b);--sh:0 1px 2px rgba(29,23,32,.05),0 10px 30px rgba(29,23,32,.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -142,6 +142,44 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);background:var(-
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);gap:14px}.desk{position:relative;top:0;height:auto;min-height:0;order:-2;border-radius:24px;padding:20px 12px}.rail{position:sticky;top:64px;z-index:10;order:-1;display:flex;overflow-x:auto;gap:6px;padding:8px 2px;margin:0 -4px;background:var(--bg);scroll-snap-type:x mandatory;scrollbar-width:none}.rail button{flex:none;grid-template-columns:auto auto;min-height:44px;padding:6px 14px 6px 6px;border-radius:99px;scroll-snap-align:start;background:var(--pan);border:1px solid var(--line)}.rail .ic{width:32px;height:32px;border-radius:99px}.rail span{display:block}.rail small{display:none}.rail button[aria-selected=true]{background:var(--ink);color:var(--bg)}.top .lbl{display:none}.foot{position:sticky;bottom:0;z-index:5;background:var(--pan);margin:22px -28px -28px;padding:12px 28px;border-radius:0 0 26px 26px;box-shadow:0 -8px 20px -12px rgba(29,23,32,.25)}}
 @media(max-width:600px){.sheet{padding:20px;border-radius:22px}.sheet h2{font-size:32px}.grid2{grid-template-columns:minmax(0,1fr)}.occs,.looks,.fonts{grid-template-columns:repeat(2,minmax(0,1fr))}.tray{grid-template-columns:repeat(4,minmax(0,1fr))}.foot{margin:22px -20px -20px;padding:12px 20px;border-radius:0 0 22px 22px}.song{grid-template-columns:28px minmax(0,1fr) 40px}.song .ar,.song .lnk{grid-column:2}.song .x{grid-column:3;grid-row:1}.bar .btn span{display:none}.brand b{display:none}}
 @media(prefers-reduced-motion:reduce){.stage .spread,.btn,.look .tw,.dots i{transition:none}}
+
+/* ---------- glass theme: rose and lilac mesh, frosted panels, no orange ---------- */
+:root{--bg:light-dark(#f7e9ee,#140f16);--ink:light-dark(#2a1520,#f6e9ef);--mut:light-dark(#7d6370,#bba5b2);--acc:light-dark(#b8476b,#f29bb7);--onacc:light-dark(#fff,#2a1520);--soft:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.07));--line:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.12));--edge:light-dark(rgba(155,61,95,.12),rgba(255,255,255,.08));
+ --glass:light-dark(rgba(255,255,255,.44),rgba(40,24,36,.5));--glass2:light-dark(rgba(255,255,255,.62),rgba(60,36,52,.55));--pan:light-dark(rgba(255,255,255,.72),rgba(52,32,46,.7));--fld:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06));
+ --p1:light-dark(#f5bfd0,#5a2440);--p2:light-dark(#dccdf5,#2e2552);--p3:light-dark(#fbd9e4,#46203a);--desk:transparent;--blur:blur(22px) saturate(160%);--sh:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -18px rgba(120,40,80,.28)}
+body{font-family:Manrope,system-ui,sans-serif;background:radial-gradient(40vw 40vw at 8% 12%,var(--p1),transparent 70%),radial-gradient(38vw 38vw at 92% 8%,var(--p2),transparent 70%),radial-gradient(46vw 46vw at 70% 100%,var(--p3),transparent 70%),radial-gradient(30vw 30vw at 20% 90%,var(--p2),transparent 70%),var(--bg);background-attachment:fixed}
+button,input,select,textarea{font-family:Manrope,system-ui,sans-serif}
+.top{background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-bottom:1px solid var(--line)}
+.brand b{font:italic 600 27px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em}
+.sheet h2{font:500 40px/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:-.005em}
+.kick{letter-spacing:.14em;text-transform:uppercase;font-size:11.5px}
+.sheet,.desk,.bar,.rail button[aria-selected=true]{background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--line);box-shadow:var(--sh)}
+.sheet{border-radius:28px}
+.desk{background:radial-gradient(circle at 20% 15%,color-mix(in srgb,var(--p1) 70%,transparent),transparent 45%),radial-gradient(circle at 85% 85%,color-mix(in srgb,var(--p2) 70%,transparent),transparent 45%),var(--glass)}
+.desk::before{background:radial-gradient(circle,rgba(155,61,95,.12) 1px,transparent 1.6px) 0 0/22px 22px}
+.btn{border-color:var(--edge);background:var(--glass2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn:hover{border-color:color-mix(in srgb,var(--acc) 40%,transparent);background:var(--pan)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.acc{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 80%,#fff),var(--acc));border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 24px -8px color-mix(in srgb,var(--acc) 60%,transparent)}
+.btn.ghost{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.bar .btn{backdrop-filter:none;-webkit-backdrop-filter:none}
+.rail .ic{background:var(--glass2);border-color:var(--edge)}
+.rail button:hover{background:var(--soft)}
+input,select,textarea{background:var(--fld);border:1px solid var(--edge)}
+input:focus,select:focus,textarea:focus{background:var(--pan)}
+.chip,.occ,.fnt,.tray button,.song,.selbar,.seg{background:var(--fld);border-color:var(--edge)}
+.song,.selbar,.seg{border:1px solid var(--edge)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.occ[aria-pressed=true],.fnt[aria-pressed=true]{background:var(--pan);border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.seg button[aria-pressed=true]{background:var(--pan)}
+.sample{background:var(--soft);border:1px solid var(--line)}
+.foot{border-top-color:var(--edge)}
+.dots i{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.meter{background:var(--fld)}
+.photo{border-color:color-mix(in srgb,var(--acc) 30%,transparent)}
+.thumb{background-color:var(--soft)}
+@media(max-width:900px){.rail{background:transparent}.rail button{background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-color:var(--line)}.rail button[aria-selected=true]{background:var(--acc);color:var(--onacc)}.rail button[aria-selected=true] .ic{background:rgba(255,255,255,.25);border-color:transparent}.foot{background:var(--glass2);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:light-dark(rgba(255,255,255,.88),rgba(40,24,36,.94))}}
 </style>
 <style id="cardcss">
 .spread{display:flex;width:840px;height:560px;transform-origin:0 0}
@@ -309,7 +347,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);background:var(-
 </head>
 <body>
 <header class="top">
-<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f7b"/><stop offset="1" stop-color="#ff9a4d"/></linearGradient></defs><rect width="34" height="34" rx="10" fill="url(#lg)"/><path d="M9 11h16v13H9z" fill="#fff" opacity=".95"/><path d="M9 11l8 7 8-7" fill="none" stroke="#f2295f" stroke-width="1.8" stroke-linejoin="round"/><circle cx="17" cy="19" r="2.4" fill="#f2295f"/></svg><b>Card Studio</b></div>
+<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7a1b6"/><stop offset="1" stop-color="#9b3d5f"/></linearGradient></defs><rect width="34" height="34" rx="10" fill="url(#lg)"/><path d="M9 11h16v13H9z" fill="#fff" opacity=".95"/><path d="M9 11l8 7 8-7" fill="none" stroke="#9b3d5f" stroke-width="1.8" stroke-linejoin="round"/><circle cx="17" cy="19" r="2.4" fill="#9b3d5f"/></svg><b>Card Studio</b></div>
 <button type="button" class="btn ghost" id="b-reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">New card</span></button>
 <button type="button" class="btn acc" id="b-gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/></svg>Preview gift</button>
 </header>
